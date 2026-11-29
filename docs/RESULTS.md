@@ -2,23 +2,21 @@
 
 Test results from the verified pipeline (preprocessing checked to be identical to RPG's official code). All items are ranked, ties count against the model. Protocol and significance rules: [PROTOCOL.md](PROTOCOL.md). Every run behind these tables is a row of [runs.csv](runs.csv).
 
-**Still running** (tables show what has finished): CDs second seed (currently Plain 1, No graph 0, Graph-TIGER 1 seeds), extra seeds of the placement study, LightGCN recipe runs, and two official-RPG seeds on Sports.
-
 ## 1. Main comparison (leave-one-out, R@5 / N@5 / R@10 / N@10)
 
 | Model (seeds in brackets) | Beauty | Sports | Toys | CDs |
 |---|---|---|---|---|
-| SASRec (ours, full softmax) | .0462 / .0274 / .0722 / .0358 (3) | .0236 / .0131 / .0387 / .0179 (3) | .0472 / .0302 / .0672 / .0366 (3) | .0474 / .0268 / .0803 / .0374 (1) |
+| SASRec (ours, full softmax) | .0462 / .0274 / .0722 / .0358 (3) | .0236 / .0131 / .0387 / .0179 (3) | .0472 / .0302 / .0672 / .0366 (3) | .0485 / .0273 / .0809 / .0377 (3) |
 | EASE (ours) | .0303 / .0195 / .0501 / .0258 | .0235 / .0150 / .0383 / .0198 | .0356 / .0233 / .0548 / .0294 | - |
 | TIGER (published) | .0454 / .0321 / .0648 / .0384 | .0264 / .0181 / .0400 / .0225 | .0521 / .0371 / .0712 / .0432 | .0492 / .0329 / .0748 / .0411 |
 | RPG (published) | .0550 / .0381 / .0809 / .0464 | .0314 / .0216 / .0463 / .0263 | .0592 / .0401 / .0869 / .0490 | .0498 / .0338 / .0735 / .0415 |
 | DiffGRM (published) | .0603 / .0414 / .0876 / .0502 | .0363 / .0245 / .0550 / .0305 | .0618 / .0455 / .0834 / .0524 | .0348 / .0228 / .0550 / .0293 |
 | ACERec (published) | .0610 / .0433 / .0856 / .0513 | .0341 / .0238 / .0494 / .0287 | .0698 / .0514 / .0940 / .0591 | .0547 / .0370 / .0800 / .0451 |
 | TopoGR (published) | .0620 / .0439 / .0883 / .0522 | .0374 / .0258 / .0554 / .0314 | .0712 / .0497 / .0995 / .0588 | .0531 / .0364 / .0783 / .0445 |
-| RPG official code, Sentence-T5, our run | .0493 / .0346 / .0718 / .0418 (3) | .0286 / .0196 / .0428 / .0242 (1) | .0546 / .0379 / .0793 / .0459 (3) | - |
-| Plain (our base, no graph) | .0487 / .0343 / .0699 / .0411 (3) | .0278 / .0193 / .0415 / .0237 (3) | .0542 / .0381 / .0790 / .0461 (3) | .0481 / .0329 / .0708 / .0402 (1) |
-| No graph (item loss + EMA) | .0542 / .0376 / .0790 / .0456 (3) | .0331 / .0225 / .0498 / .0278 (3) | .0592 / .0405 / .0878 / .0498 (3) | pending |
-| **Graph-TIGER** | .0616 / .0422 / .0925 / .0522 (3) | .0356 / .0235 / .0527 / .0290 (3) | .0629 / .0410 / .0952 / .0514 (3) | .0692 / .0455 / .1042 / .0568 (1) |
+| RPG official code, Sentence-T5, our run | .0493 / .0346 / .0718 / .0418 (3) | .0283 / .0196 / .0423 / .0241 (3) | .0546 / .0379 / .0793 / .0459 (3) | - |
+| Plain (our base, no graph) | .0487 / .0343 / .0699 / .0411 (3) | .0278 / .0193 / .0415 / .0237 (3) | .0542 / .0381 / .0790 / .0461 (3) | .0488 / .0332 / .0712 / .0405 (3) |
+| No graph (item loss + EMA) | .0542 / .0376 / .0790 / .0456 (3) | .0331 / .0225 / .0498 / .0278 (3) | .0592 / .0405 / .0878 / .0498 (3) | .0586 / .0385 / .0893 / .0484 (3) |
+| **Graph-TIGER** | .0616 / .0422 / .0925 / .0522 (3) | .0356 / .0235 / .0527 / .0290 (3) | .0629 / .0410 / .0952 / .0514 (3) | .0691 / .0455 / .1035 / .0566 (3) |
 | Graph-TIGER + EASE (ensemble) | .0624 / .0429 / .0929 / .0527 | .0378 / .0254 / .0565 / .0315 | .0630 / .0415 / .0962 / .0522 | - |
 
 ## 2. Significance (paired bootstrap over users, seed-averaged; n.s. = 95% interval includes 0)
@@ -34,7 +32,9 @@ Test results from the verified pipeline (preprocessing checked to be identical t
 | Toys | Graph-TIGER vs Plain | 3 | +16.1% | +7.5% | +20.6% | +11.6% |
 | Toys | Graph-TIGER vs No graph | 3 | +6.2% | +1.1% (n.s.) | +8.4% | +3.4% |
 | Toys | No graph vs Plain | 3 | +9.3% | +6.3% | +11.3% | +7.9% |
-| CDs | Graph-TIGER vs Plain | 1 | +43.9% | +38.3% | +47.1% | +41.1% |
+| CDs | Graph-TIGER vs Plain | 3 | +41.5% | +36.9% | +45.3% | +39.9% |
+| CDs | Graph-TIGER vs No graph | 3 | +17.9% | +18.2% | +15.9% | +17.0% |
+| CDs | No graph vs Plain | 3 | +20.1% | +15.9% | +25.3% | +19.5% |
 
 **Against the best published value per metric** (bootstrap interval of our seed-averaged metric; published values treated as exact):
 
@@ -43,7 +43,7 @@ Test results from the verified pipeline (preprocessing checked to be identical t
 | Beauty | -0.7% n.s. (TopoGR) | -3.9% n.s. (TopoGR) | +4.8% above (TopoGR) | -0.1% n.s. (TopoGR) |
 | Sports | -4.7% below (TopoGR) | -8.9% below (TopoGR) | -4.9% below (TopoGR) | -7.6% below (TopoGR) |
 | Toys | -11.7% below (TopoGR) | -20.2% below (ACERec) | -4.3% below (TopoGR) | -12.9% below (ACERec) |
-| CDs | +26.6% above (ACERec) | +23.0% above (ACERec) | +30.2% above (ACERec) | +25.9% above (ACERec) |
+| CDs | +26.3% above (ACERec) | +23.0% above (ACERec) | +29.4% above (ACERec) | +25.5% above (ACERec) |
 
 ## 3. Ablation: every combination of the three components (Beauty, R@10 / N@10)
 
@@ -60,56 +60,100 @@ Test results from the verified pipeline (preprocessing checked to be identical t
 |---|---|---|
 | gate only, 64-d | 0.0834 / 0.0473 [0.0605] (3) | 0.0819 / 0.0482 [0.0619] (3) |
 | gate only, 128-d | 0.0878 / 0.0493 [0.0623] (3) | 0.0835 / 0.0491 [0.0629] (3) |
-| 128-d + EMA | 0.0905 / 0.0510 [0.0634] (3) | 0.0849 / 0.0504 [0.0641] (2) |
-| 128-d + item loss 0.1 + EMA | 0.0927 / 0.0512 [0.0629] (1) | 0.0848 / 0.0479 [0.0597] (1) |
+| 128-d + EMA | 0.0905 / 0.0510 [0.0634] (3) | 0.0845 / 0.0500 [0.0641] (3) |
+| 128-d + item loss 0.1 + EMA | 0.0922 / 0.0512 [0.0633] (3) | 0.0846 / 0.0481 [0.0592] (3) |
 | 128-d + item loss 0.3 + EMA | 0.0925 / 0.0522 [0.0642] (3) | 0.0814 / 0.0447 [0.0565] (3) |
 
-With the gate alone the two graphs are close (64-d tie; at 128-d the transition graph leads on R@10 only, and validation N@10 slightly favours LightGCN). The fair comparison lets each graph choose its own training recipe on validation N@10 (rows 3 to 5; preliminary until all seeds finish). Current picks: Transition graph: item loss 0.3 + EMA, test 0.0925 / 0.0522 (3 seeds); LightGCN: EMA only, test 0.0849 / 0.0504 (2 seeds).
+With the gate alone the two graphs are close (64-d tie; at 128-d the transition graph leads on R@10 only, and validation N@10 slightly favours LightGCN). The fair comparison lets each graph choose its own training recipe on validation N@10 (rows 3 to 5). Picks: Transition graph: item loss 0.3 + EMA, test 0.0925 / 0.0522 (3 seeds); LightGCN: EMA only, test 0.0845 / 0.0500 (3 seeds).
 
-## 5. Where the graph enters (Beauty, no item loss or EMA, test R@10 / N@10, validation N@10 in brackets)
+## 5. Where the graph enters (R@10 / N@10 on test, validation N@10 in brackets, seeds in parentheses)
 
-| Placement | Transition graph | LightGCN (64-d in A and B) |
-|---|---|---|
-| no graph | 0.0699 / 0.0411 [0.0561] (3) |  |
-| A: re-rank the scores | 0.0808 / 0.0465 [0.0612] (1) | 0.0777 / 0.0442 [0.0592] (1) |
-| B: inside the semantic IDs, weight 0.5 | 0.0789 / 0.0459 [0.0598] (1) | 0.0752 / 0.0433 [0.0595] (1) |
-| B: inside the semantic IDs, weight 1.0 | 0.0835 / 0.0487 [0.0614] (1) | 0.0774 / 0.0442 [0.0598] (1) |
-| C: gated input (128-d / 64-d) | 0.0878 / 0.0493 [0.0623] (3) | 0.0819 / 0.0482 [0.0619] (3) |
+**Semantic-ID loss only, transition graph**
 
-The gated input (C) is the best placement for both graphs. The weight in B is chosen on validation.
+| Placement | Beauty | Sports | Toys |
+|---|---|---|---|
+| no graph | 0.0699 / 0.0411 [0.0561] (3) | 0.0415 / 0.0237 [0.0326] (3) | 0.0790 / 0.0461 [0.0594] (3) |
+| A: re-rank the scores | 0.0811 / 0.0467 [0.0611] (3) | 0.0465 / 0.0260 [0.0346] (3) | 0.0887 / 0.0508 [0.0628] (3) |
+| B: inside the IDs, weight 0.5 | 0.0803 / 0.0466 [0.0603] (3) | 0.0481 / 0.0266 [0.0358] (3) | 0.0840 / 0.0482 [0.0635] (3) |
+| B: inside the IDs, weight 1.0 | 0.0832 / 0.0478 [0.0607] (3) | 0.0490 / 0.0272 [0.0368] (3) | 0.0870 / 0.0487 [0.0640] (3) |
+| C: gated input | 0.0878 / 0.0493 [0.0623] (3) | 0.0485 / 0.0265 [0.0335] (3) | 0.0865 / 0.0459 [0.0581] (3) |
+
+**Semantic-ID loss only, LightGCN 64-d**
+
+| Placement | Beauty | Sports | Toys |
+|---|---|---|---|
+| A: re-rank the scores | 0.0770 / 0.0442 [0.0587] (3) | 0.0446 / 0.0251 [0.0337] (3) | 0.0856 / 0.0490 [0.0607] (3) |
+| B: inside the IDs, weight 0.5 | 0.0767 / 0.0444 [0.0597] (3) | 0.0460 / 0.0256 [0.0347] (3) | 0.0829 / 0.0476 [0.0618] (3) |
+| B: inside the IDs, weight 1.0 | 0.0774 / 0.0442 [0.0600] (3) | 0.0446 / 0.0243 [0.0337] (3) | 0.0790 / 0.0450 [0.0600] (3) |
+| C: gated input | 0.0819 / 0.0482 [0.0619] (3) | 0.0421 / 0.0229 [0.0309] (3) | 0.0774 / 0.0407 [0.0543] (3) |
+
+**With item loss and EMA, transition graph**
+
+| Placement | Beauty | Sports | Toys |
+|---|---|---|---|
+| no graph | 0.0790 / 0.0456 [0.0613] (3) | 0.0498 / 0.0278 [0.0358] (3) | 0.0878 / 0.0498 [0.0627] (3) |
+| A: re-rank the scores | 0.0851 / 0.0485 [0.0635] (3) | 0.0522 / 0.0288 [0.0368] (3) | 0.0908 / 0.0515 [0.0638] (3) |
+| B: inside the IDs, weight 0.5 | 0.0870 / 0.0495 [0.0637] (3) | 0.0533 / 0.0291 [0.0382] (3) | 0.0921 / 0.0515 [0.0656] (3) |
+| B: inside the IDs, weight 1.0 | 0.0888 / 0.0502 [0.0638] (3) | 0.0535 / 0.0291 [0.0382] (3) | 0.0931 / 0.0516 [0.0651] (3) |
+| C: gated input (Graph-TIGER) | 0.0925 / 0.0522 [0.0642] (3) | 0.0527 / 0.0290 [0.0363] (3) | 0.0952 / 0.0514 [0.0632] (3) |
+| B + C, weight 0.5 | 0.0921 / 0.0512 [0.0639] (3) | 0.0537 / 0.0291 [0.0362] (3) | 0.0945 / 0.0510 [0.0634] (3) |
+| B + C, weight 1.0 | 0.0898 / 0.0502 [0.0620] (3) | 0.0526 / 0.0286 [0.0350] (3) | 0.0931 / 0.0497 [0.0616] (3) |
+
+**With item loss and EMA, each alternative against the gated input** (paired bootstrap):
+
+| Dataset | Comparison | Seeds | R@5 | N@5 | R@10 | N@10 |
+|---|---|---|---|---|---|---|
+| Beauty | A vs C | 3 | -6.6% | -6.0% | -8.0% | -6.9% |
+| Beauty | B 0.5 vs C | 3 | -4.3% | -4.1% | -5.9% | -5.0% |
+| Beauty | B 1.0 vs C | 3 | -3.1% | -3.3% | -4.1% | -3.8% |
+| Beauty | B+C 0.5 vs C | 3 | -0.3% (n.s.) | -2.2% | -0.5% (n.s.) | -1.9% |
+| Beauty | B+C 1.0 vs C | 3 | -1.1% (n.s.) | -3.3% | -2.9% | -3.8% |
+| Sports | A vs C | 3 | -3.4% (n.s.) | -1.7% (n.s.) | -0.9% (n.s.) | -0.6% (n.s.) |
+| Sports | B 0.5 vs C | 3 | -1.2% (n.s.) | -1.0% (n.s.) | +1.2% (n.s.) | +0.3% (n.s.) |
+| Sports | B 1.0 vs C | 3 | -2.2% (n.s.) | -2.0% (n.s.) | +1.7% (n.s.) | +0.2% (n.s.) |
+| Sports | B+C 0.5 vs C | 3 | -1.2% (n.s.) | -1.3% (n.s.) | +1.9% (n.s.) | +0.5% (n.s.) |
+| Sports | B+C 1.0 vs C | 3 | -2.3% (n.s.) | -2.6% (n.s.) | -0.1% (n.s.) | -1.3% (n.s.) |
+| Toys | A vs C | 3 | -1.7% (n.s.) | +2.7% (n.s.) | -4.7% | +0.0% (n.s.) |
+| Toys | B 0.5 vs C | 3 | +0.2% (n.s.) | +2.9% (n.s.) | -3.3% | +0.2% (n.s.) |
+| Toys | B 1.0 vs C | 3 | +0.4% (n.s.) | +2.4% (n.s.) | -2.2% (n.s.) | +0.3% (n.s.) |
+| Toys | B+C 0.5 vs C | 3 | -0.4% (n.s.) | -0.7% (n.s.) | -0.8% (n.s.) | -0.9% (n.s.) |
+| Toys | B+C 1.0 vs C | 3 | -3.2% | -4.1% | -2.3% | -3.4% |
+
+No placement is best in every setting. The weight in B is chosen on validation N@10. With item loss and EMA, the gated input is ahead on Beauty; on Sports and Toys no alternative is significantly better than it on a test metric, although validation N@10 prefers B there. Graph-TIGER keeps the gated input, chosen on Beauty, on all datasets.
 
 ## 6. Temporal split (global time cut, 3 seeds, test R@10 / N@10)
 
-| Dataset | Plain | Graph-TIGER | EASE | Graph-TIGER vs Plain (R@10, N@10) |
-|---|---|---|---|---|
-| Beauty | 0.0180 / 0.0088 | 0.0231 / 0.0113 | 0.0215 / 0.0116 | +28.1%, +27.3% |
-| Sports | 0.0210 / 0.0107 | 0.0222 / 0.0107 | 0.0243 / 0.0128 | +5.6% (n.s.), -0.6% (n.s.) |
-| Toys | 0.0204 / 0.0101 | 0.0246 / 0.0110 | 0.0215 / 0.0122 | +20.5%, +8.7% (n.s.) |
+| Dataset | Plain | No graph | Graph-TIGER | EASE | vs No graph (R@10, N@10) | vs Plain (R@10, N@10) |
+|---|---|---|---|---|---|---|
+| Beauty | 0.0180 / 0.0088 | 0.0190 / 0.0092 | 0.0231 / 0.0113 | 0.0215 / 0.0116 | +21.7%, +22.9% | +28.1%, +27.3% |
+| Sports | 0.0210 / 0.0107 | 0.0253 / 0.0126 | 0.0222 / 0.0107 | 0.0243 / 0.0128 | -12.4%, -15.0% | +5.6% (n.s.), -0.6% (n.s.) |
+| Toys | 0.0204 / 0.0101 | 0.0216 / 0.0102 | 0.0246 / 0.0110 | 0.0215 / 0.0122 | +14.2%, +7.9% (n.s.) | +20.5%, +8.7% (n.s.) |
 
-**Unseen items.** Reserving k of the top 10 for the best unseen items by content and graph neighbours (temporal split, seed 2024, overall R@10):
+**Unseen items.** Reserving k of the top 10 for the best unseen items by content similarity (temporal split, 3 seeds, overall R@10):
 
 | Dataset | k=0 | k=1 | k=2 | k=3 |
 |---|---|---|---|---|
-| Beauty | 0.0240 | 0.0265 | 0.0281 | 0.0297 |
-| Sports | 0.0223 | 0.0218 | 0.0222 | 0.0213 |
-| Toys | 0.0253 | 0.0279 | 0.0297 | 0.0297 |
+| Beauty | 0.0231 | 0.0254 | 0.0272 | 0.0291 |
+| Sports | 0.0222 | 0.0215 | 0.0214 | 0.0207 |
+| Toys | 0.0246 | 0.0271 | 0.0293 | 0.0291 |
 
-**Refresh** (seed 2024, R@10 / N@10). The fine-tuned and retrained models also see the validation window; the stale one does not. The retrain stops after a fixed number of epochs without validation selection, so it is a reference point, not an upper bound.
+**Refresh** (3 seeds, R@10 / N@10). The fine-tuned and retrained models also see the validation window; the stale one does not. The retrain stops after a fixed number of epochs without validation selection, so it is a reference point, not an upper bound.
 
 | Dataset | Stale | Graph swap only | Fine-tune 5 epochs | Full retrain |
 |---|---|---|---|---|
-| Beauty | 0.0240 / 0.0119 | 0.0304 / 0.0138 | 0.0562 / 0.0277 | 0.0625 / 0.0297 |
-| Sports | 0.0223 / 0.0108 | 0.0215 / 0.0105 | 0.0301 / 0.0183 | 0.0267 / 0.0159 |
-| Toys | 0.0253 / 0.0110 | 0.0275 / 0.0120 | 0.0370 / 0.0165 | 0.0398 / 0.0174 |
+| Beauty | 0.0231 / 0.0113 | 0.0303 / 0.0138 | 0.0565 / 0.0274 | 0.0621 / 0.0297 |
+| Sports | 0.0222 / 0.0107 | 0.0217 / 0.0107 | 0.0299 / 0.0180 | 0.0283 / 0.0168 |
+| Toys | 0.0246 / 0.0110 | 0.0270 / 0.0118 | 0.0360 / 0.0162 | 0.0390 / 0.0172 |
 
-## 7. Cold start (Beauty, 605 held-out items, seed 2024)
+## 7. Cold start (Beauty, 605 held-out items, recommenders over 3 seeds)
 
 | Method | R@10 among held-out items only (1059 users) | R@10 among all items, same users |
 |---|---|---|
 | Random | 0.0189 | - |
-| Plain | 0.1020 | 0.0009 |
-| Graph-TIGER, full score | 0.1992 | 0.0047 |
-| Graph-TIGER, item head only | 0.2219 | - |
+| Plain | 0.1039 | 0.0006 |
+| No graph | 0.1168 | 0.0009 |
+| Graph-TIGER, full score | 0.2049 | 0.0054 |
+| Graph-TIGER, item head only | 0.2213 | - |
 | Content neighbours | 0.2266 | - |
 | Graph neighbours (imputed vectors) | 0.2200 | - |
 | Content + graph neighbours | 0.2568 | - |
@@ -132,13 +176,32 @@ Re-scoring only the top 50 items of the item head (`--cands 50`) keeps 100.1 to 
 | Dataset | Seeds | Official RPG, exhaustive (R@10 / N@10) | Our Plain | Exhaustive over graph decoding, R@10 |
 |---|---|---|---|---|
 | Beauty | 3 | 0.0718 / 0.0418 | 0.0699 / 0.0411 | +1.1 to +1.6% |
-| Sports | 1 | 0.0428 / 0.0242 | 0.0415 / 0.0237 | +2.7% |
+| Sports | 3 | 0.0423 / 0.0241 | 0.0415 / 0.0237 | +1.9 to +2.7% |
 | Toys | 3 | 0.0793 / 0.0459 | 0.0790 / 0.0461 | +1.1 to +1.6% |
+
+## 10. Sensitivity of Graph-TIGER (Beauty, one setting changed at a time, 3 seeds)
+
+| Setting | R@10 / N@10 on test [validation N@10] (seeds) |
+|---|---|
+| final: window 3, 128-d, item-loss weight 0.3 | 0.0925 / 0.0522 [0.0642] (3) |
+| window 1 | 0.0873 / 0.0522 [0.0666] (3) |
+| window 2 | 0.0925 / 0.0523 [0.0648] (3) |
+| window 5 | 0.0924 / 0.0511 [0.0635] (3) |
+| 32-d | 0.0881 / 0.0508 [0.0656] (3) |
+| 64-d | 0.0900 / 0.0519 [0.0655] (3) |
+| 256-d | 0.0923 / 0.0513 [0.0630] (3) |
+| item-loss weight 0.5 | 0.0920 / 0.0519 [0.0649] (3) |
+| item-loss weight 1.0 | 0.0915 / 0.0521 [0.0649] (3) |
+| no graph | 0.0790 / 0.0456 [0.0613] (3) |
+
+Validation N@10 is higher for several settings other than the final one, most clearly for window 1; none of them has a significantly higher test R@10.
 
 ## Limits
 
 - Graph-TIGER uses collaborative statistics from the training data; TIGER, RPG and ACERec use item text only.
-- The item-loss weight, EMA decay, window and graph size were chosen on Beauty validation; earlier exploration also looked at Beauty test scores.
+- The item-loss weight, EMA decay, window and graph size were fixed during development on Beauty, when Beauty test scores were also looked at; validation prefers some other values (section 10).
+- The placement was chosen on Beauty; on Sports and Toys validation prefers the graph inside the semantic IDs (section 5).
+- Under the temporal split the graph lowers accuracy on Sports.
 - Published numbers are treated as exact; they use their own seeds, decoding and in some cases a different text encoder.
 - In leave-one-out the graph can use other users' interactions that are later than a test target; the temporal split removes this.
 - Toys and Sports stay below the best published NDCG; EASE and its ensemble were not run on CDs.
@@ -160,3 +223,6 @@ Re-scoring only the top 50 items of the item head (`--cands 50`) keeps 100.1 to 
 | pl_codes_* | `--no-graph --token-graph` weight 0.5 / 1.0 |
 | t_* | temporal split (`--temporal 0.8,0.9`); `t_ft` fine-tuned, `t_retrain` retrained |
 | c_* | cold-start split (`--holdout`) |
+| full_rerank | placement A with `--dense-w 0.3 --ema 0.99` |
+| full_codes_* / full_both_* | graph inside the IDs without / with the gated input, plus item loss and EMA |
+| sens_w* / sens_d* / sens_dw* | graph window / graph size / item-loss weight changed |
